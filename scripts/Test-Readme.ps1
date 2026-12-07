@@ -51,7 +51,7 @@ else {
     ) | ForEach-Object { $_.Groups[1].Value }
 
     foreach ($argumentName in $argumentNames) {
-        if ($argumentName -eq 'source') {
+        if (@('source', 'providers') -contains $argumentName) {
             continue
         }
         if ($moduleVariables -notcontains $argumentName) {
