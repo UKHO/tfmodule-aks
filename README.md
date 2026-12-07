@@ -97,8 +97,10 @@ module "aks" {
 ```
 
 The module validates required values and rejects invalid node pool fields.
-Supply the Flux Git repository URL, reference, SSH key, and path only when
-Flux configuration is enabled and `apply_flux_configuration` is `true`.
+When `apply_flux_configuration` is `true`, the module validates the Flux Git
+repository URL, reference, SSH key, and path even if `flux_enabled` is `false`.
+To disable Flux without supplying these values, set both `flux_enabled` and
+`apply_flux_configuration` to `false`.
 
 ## Outputs
 
