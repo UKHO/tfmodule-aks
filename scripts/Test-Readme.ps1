@@ -32,6 +32,11 @@ if ($readme -match '(?m)^##\s*$') {
     $failures.Add('README contains an empty Markdown heading.')
 }
 
+$fenceCount = [regex]::Matches($readme, '(?m)^```').Count
+if ($fenceCount -eq 0 -or $fenceCount % 2 -ne 0) {
+    $failures.Add('README must contain balanced Markdown code fences.')
+}
+
 $moduleVariables = [regex]::Matches(
     $variables,
     '(?ms)variable\s+"([^"]+)"\s*\{'
