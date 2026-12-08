@@ -1,5 +1,5 @@
 param(
-    [string]$RepositoryRoot = (Split-Path -Parent $PSScriptRoot)
+    [string]$RepositoryRoot = (git -C $PSScriptRoot rev-parse --show-toplevel)
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,8 +13,8 @@ if (-not (Test-Path $variablesPath)) {
     throw "variables.tf not found at $variablesPath"
 }
 
-$readme = Get-Content -Raw -LiteralPath $readmePath
-$variables = Get-Content -Raw -LiteralPath $variablesPath
+$readme = (Get-Content -Raw -LiteralPath $readmePath) -replace "`r`n", "`n"
+$variables = (Get-Content -Raw -LiteralPath $variablesPath) -replace "`r`n", "`n"
 
 $failures = [System.Collections.Generic.List[string]]::new()
 
