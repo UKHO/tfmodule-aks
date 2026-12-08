@@ -63,6 +63,7 @@ module "aks" {
   source = "github.com/UKHO/tfmodule-aks"
 
   providers = {
+    azurerm       = azurerm.spoke
     azurerm.spoke = azurerm.spoke
     azurerm.hub   = azurerm.hub
   }
